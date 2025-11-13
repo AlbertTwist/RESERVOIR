@@ -1,6 +1,6 @@
 # PyReSim*
 
-*) still on work. Progress bar ![30%](https://progress-bar.dev/30)
+*) still on work. Progress bar ![40%](https://progress-bar.dev/40)
 
 <p align="center">
   <img width="400" height="300" src="https://user-images.githubusercontent.com/51282928/89118699-ebf24d00-d4d1-11ea-92a9-76495358fc6c.png">
@@ -14,6 +14,7 @@
 |:--:|:--:|:--:|
 |[`floweq_1d`](https://github.com/yohanesnuwara/pyresim/blob/master/simulators/floweq_1d.py),<br>[`floweq_2d`](https://github.com/yohanesnuwara/pyresim/blob/master/simulators/floweq_2d.py)<br>[`floweq_3d`](https://github.com/yohanesnuwara/pyresim/blob/master/simulators/floweq_3d.py)|Multidimensional, homogeneous,<br> single-phase, rectangular grid,<br> same size grids|Produces flow equations for each grid block|
 |[`floweq_well`](https://github.com/yohanesnuwara/pyresim/blob/master/simulators/floweq_well.py)|2D, homogeneous, single-phase,<br> cylindrical grid, varying size grid<br> in `r` direction|Produces flow equations for each grid block<br> (well simulation)|
+|[`coupled_wellbore_reservoir`](https://github.com/yohanesnuwara/pyresim/blob/master/simulators/coupled_wellbore_reservoir.py)|**NEW!** 3D, compositional, multiphase,<br> fully implicit coupling|**Coupled wellbore/reservoir simulator for liquid loading prediction**<br> Includes: flow pattern identification, drift-flux model,<br> liquid loading criteria (Turner, Coleman, Li, Nosseir)|
 
 **Various boundary conditions treated:** Specified flow rate or no flow condition, Specified pressure condition, Specified pressure gradient condition
 
@@ -27,6 +28,35 @@
 |2|<div><img src="https://user-images.githubusercontent.com/51282928/88287885-28c58380-cd1d-11ea-915a-80a7bae7df72.png" width="250"/></div><br>[Click here for case description](https://github.com/yohanesnuwara/pyresim/blob/master/docs/case_descriptions.md#case-2-2d-rectangular-reservoir-homogeneous-single-phase)|2D reservoir, same size rectangular<br> grid, homogeneous, single-phase|[`floweq_2d`](https://github.com/yohanesnuwara/pyresim/blob/master/simulators/floweq_2d.py)|
 |3|<div><img src="https://user-images.githubusercontent.com/51282928/88464930-d638c280-cee8-11ea-8014-59c010afd95b.png" width="300"/></div><br>[Click here for case description](https://github.com/yohanesnuwara/pyresim/blob/master/docs/case_descriptions.md#case-3-3d-rectangular-reservoir-homogeneous-single-phase)|3D reservoir, same size rectangular<br> grid, homogeneous, single-phase|[`floweq_3d`](https://github.com/yohanesnuwara/pyresim/blob/master/simulators/floweq_3d.py)|
 |4|<div><img src="https://user-images.githubusercontent.com/51282928/88837303-4d7c9800-d202-11ea-8ee4-5221e8e1e298.png" width="200"/></div><br>[Click here for case description](https://github.com/yohanesnuwara/pyresim/blob/master/docs/case_descriptions.md#case-4-2d-cylindrical-reservoir-well-in-the-middle-homogeneous-varying-size-in-radial-direction)|2D reservoir, varying size in radial<br> direction, homogeneous, single-phase|[`floweq_well`](https://github.com/yohanesnuwara/pyresim/blob/master/simulators/floweq_well.py)|
+
+## 🆕 Coupled Wellbore-Reservoir Model (NEW!)
+
+A fully implicit coupled compositional wellbore/reservoir simulator for predicting **liquid loading in gas wells**. This advanced model integrates:
+
+- ✅ **Compositional reservoir flow** with phase equilibrium (flash calculations)
+- ✅ **Multiphase wellbore flow** with drift-flux correlations
+- ✅ **Flow pattern identification**: bubble, slug, churn, annular
+- ✅ **Liquid loading prediction**: Turner, Coleman, Nosseir, Li criteria
+- ✅ **Fully implicit coupling** for simultaneous solution
+
+**Based on the paper:**
+> *"A fully coupled compositional wellbore/reservoir model for predicting liquid loading in vertical and inclined gas wells"* (2024)
+
+**Quick Start:**
+```python
+# See examples/example_coupled_simulation.py for complete example
+python examples/example_coupled_simulation.py
+```
+
+**Modules included:**
+- `functions/flow_patterns.py` - Flow pattern identification (Taitel-Barnea method)
+- `functions/drift_flux.py` - Drift-flux model for void fraction
+- `functions/liquid_loading.py` - Liquid loading criteria and predictions
+- `functions/wellbore_flow.py` - Multiphase wellbore hydraulics
+- `functions/reservoir_compositional.py` - Compositional reservoir model
+- `simulators/coupled_wellbore_reservoir.py` - Main coupled simulator
+
+📖 **[Read full documentation](https://github.com/yohanesnuwara/pyresim/blob/master/docs/coupled_wellbore_reservoir_model.md)**
 
 ## Challenging Case
 
